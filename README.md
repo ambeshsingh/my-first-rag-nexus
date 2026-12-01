@@ -75,13 +75,15 @@ nexus_company_rag/
 │   ├── document_retriever/       # MMR retriever & grounded LLM generation
 │   │   ├── __init__.py
 │   │   └── rag_retriever.py
-│   └── evaluation/               # Native LLM-as-a-judge benchmark suite
+│   └── evaluation/               # Native & Ragas evaluation benchmark suites
 │       ├── __init__.py
-│       └── evaluate_rag.py
+│       ├── evaluate_rag.py       # Native LLM-as-a-judge + RBAC security checks
+│       └── evaluate_ragas.py     # Ragas v2 suite (Vertex AI Gemini + Embeddings)
 ├── data/
-│   └── eval_dataset.json         # Golden evaluation dataset with RBAC tests
+│   └── eval_dataset.json         # Golden evaluation dataset with reference answers & RBAC tests
 ├── app.py                        # Streamlit web UI with live persona switching
-├── evaluation_report.md          # Generated benchmark scorecard
+├── evaluation_report.md          # Generated native benchmark scorecard
+├── ragas_report.md               # Generated Ragas evaluation report
 ├── requirements.txt              # Pinned Python dependencies
 ├── .env.example                  # Environment configuration template
 ├── .gitignore                    # Git ignore file
@@ -174,6 +176,20 @@ python src/evaluation/evaluate_rag.py
 
 - **RBAC Security Compliance:** **100.0%** (0 cross-department data leaks detected across all unauthorized queries).
 - Generates detailed Markdown report at `evaluation_report.md` and raw JSON at `data/eval_results.json`.
+
+#### Option B: Standardized Ragas Evaluation Suite (Vertex AI)
+Run claim-level Faithfulness, Answer Relevancy, Context Precision, and Context Recall using Ragas v2 (`ragas.metrics.collections`) backed directly by Google Vertex AI (zero OpenAI credentials required):
+```bash
+python src/evaluation/evaluate_ragas.py
+```
+
+| Retrieval Strategy | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Avg Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Dense MMR Only** | 0.969 | 0.694 | 0.937 | 1.000 | 4.36s |
+| **Hybrid Search (MMR + BM25)** | 0.979 | 0.820 | 0.906 | 1.000 | 4.15s |
+| **Two-Stage Rerank (FlashRank)** | **1.000** | 0.697 | **0.979** | 0.917 | **3.26s** |
+
+- Generates detailed Markdown report at `ragas_report.md` and raw JSON at `data/ragas_results.json`.
 
 ---
 

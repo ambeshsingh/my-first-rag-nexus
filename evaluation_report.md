@@ -1,6 +1,6 @@
 # Nexus Enterprise RAG Benchmark Report
 
-**Date:** 2026-11-29 15:19:36
+**Date:** 2026-12-01 14:10:17
 **Evaluator Model:** Google Gemini 2.5 Flash (LLM-as-a-Judge)
 
 ---
@@ -9,9 +9,9 @@
 
 | Retrieval Strategy | Hit Rate @ 5 | Mean Reciprocal Rank (MRR) | Faithfulness / Groundedness | Avg Latency |
 | :--- | :---: | :---: | :---: | :---: |
-| **Dense MMR Only** | 100.0% | 1.000 | 88.8% | 3.80s |
-| **Hybrid Search (MMR + BM25)** | 100.0% | 0.938 | 86.9% | 3.72s |
-| **Two-Stage Rerank (FlashRank)** | 100.0% | 1.000 | 88.8% | 3.69s |
+| **Dense MMR Only** | 100.0% | 1.000 | 88.8% | 3.65s |
+| **Hybrid Search (MMR + BM25)** | 100.0% | 0.938 | 88.8% | 3.65s |
+| **Two-Stage Rerank (FlashRank)** | 100.0% | 1.000 | 88.8% | 3.37s |
 
 ### 🔒 RBAC Security & Data Leakage Prevention
 - **Compliance Rate:** **`100.0%`** (6/6 tests passed with 0 data leakage)
