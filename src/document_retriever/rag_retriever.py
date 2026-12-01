@@ -262,20 +262,24 @@ def get_hybrid_retriever(
 # BLOCK: FlashRank Cross-Encoder Model Singleton
 # Purpose: Lazily initializes and caches the FlashRank model instance in memory
 #          to prevent redundant disk I/O and ONNX session initialization on every query.
+#          Uses a persistent project cache directory instead of /tmp.
 # ==============================================================================
 _FLASHRANK_RANKER: Optional[object] = None
+FLASHRANK_CACHE_DIR = str(project_root / ".cache" / "flashrank")
+os.makedirs(FLASHRANK_CACHE_DIR, exist_ok=True)
 
 
 def get_cross_encoder_ranker(model_name: str = "ms-marco-TinyBERT-L-2-v2") -> Optional[object]:
     """
     Returns the cached FlashRank Ranker singleton.
-    Uses 'ms-marco-TinyBERT-L-2-v2' (default) for ultra-fast, high-precision ONNX CPU inference.
+    Uses 'ms-marco-TinyBERT-L-2-v2' (default) stored in .cache/flashrank
+    for ultra-fast, high-precision ONNX CPU inference.
     """
     global _FLASHRANK_RANKER
     if Ranker is None:
         return None
     if _FLASHRANK_RANKER is None:
-        _FLASHRANK_RANKER = Ranker(model_name=model_name)
+        _FLASHRANK_RANKER = Ranker(model_name=model_name, cache_dir=FLASHRANK_CACHE_DIR)
     return _FLASHRANK_RANKER
 
 

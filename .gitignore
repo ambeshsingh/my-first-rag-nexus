@@ -13,7 +13,9 @@ venv.bak/
 
 # Vector Database and local storage
 chroma_db/
-data/
+.cache/
+data/*
+!data/eval_dataset.json
 *.sqlite3
 
 # Environment variables & credentials

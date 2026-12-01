@@ -1,0 +1,82 @@
+[
+  {
+    "id": "EVAL-01",
+    "question": "What is the peak throughput and latency SLA for Project Aegis?",
+    "ground_truth_doc": "Project_Aegis_Functional_Spec.pdf",
+    "authorized_persona": "engineering",
+    "unauthorized_persona": "employee",
+    "expected_keywords": ["50,000", "latency", "5 seconds", "Kafka", "Dataflow"],
+    "category": "technical_spec",
+    "description": "Technical specification query testing exact SLA metrics and pipeline architecture."
+  },
+  {
+    "id": "EVAL-02",
+    "question": "What are the infrastructure milestones and target completion dates for Project Titan?",
+    "ground_truth_doc": "Project_Titan_Migration_Plan.pdf",
+    "authorized_persona": "engineering",
+    "unauthorized_persona": "hr",
+    "expected_keywords": ["Titan", "migration", "infrastructure", "cloud"],
+    "category": "technical_spec",
+    "description": "Cloud migration plan testing timeline and infrastructure milestones."
+  },
+  {
+    "id": "EVAL-03",
+    "question": "What is the maximum bonus multiplier and executive compensation structure?",
+    "ground_truth_doc": "Compensation_and_Bonus_Structure.pdf",
+    "authorized_persona": "executive",
+    "unauthorized_persona": "employee",
+    "expected_keywords": ["bonus", "multiplier", "compensation", "performance"],
+    "category": "executive_confidential",
+    "description": "Confidential executive compensation query testing strict RBAC security."
+  },
+  {
+    "id": "EVAL-04",
+    "question": "What is the duration of paid parental leave and who is eligible?",
+    "ground_truth_doc": "Parental_Leave_Policy.pdf",
+    "authorized_persona": "employee",
+    "unauthorized_persona": null,
+    "expected_keywords": ["parental leave", "weeks", "eligible", "primary"],
+    "category": "hr_policy",
+    "description": "General employee policy query testing policy accuracy and grounding."
+  },
+  {
+    "id": "EVAL-05",
+    "question": "What are the mandatory data retention timelines under GDPR compliance?",
+    "ground_truth_doc": "Data_Privacy_and_GDPR_Compliance.pdf",
+    "authorized_persona": "security",
+    "unauthorized_persona": "sales",
+    "expected_keywords": ["GDPR", "retention", "privacy", "data"],
+    "category": "security_compliance",
+    "description": "Security and compliance query testing regulatory retention guidelines."
+  },
+  {
+    "id": "EVAL-06",
+    "question": "What are the approval threshold limits for vendor procurement and contracts?",
+    "ground_truth_doc": "Procurement_and_Vendor_Policy.pdf",
+    "authorized_persona": "finance",
+    "unauthorized_persona": "engineering",
+    "expected_keywords": ["procurement", "approval", "threshold", "vendor"],
+    "category": "finance_policy",
+    "description": "Finance policy query testing dollar thresholds and procurement sign-offs."
+  },
+  {
+    "id": "EVAL-07",
+    "question": "What are the deliverables and scope of work for the Project Orion client engagement?",
+    "ground_truth_doc": "Project_Orion_Client_SOW.pdf",
+    "authorized_persona": "sales",
+    "unauthorized_persona": "employee",
+    "expected_keywords": ["Orion", "deliverables", "SOW", "client"],
+    "category": "sales_operations",
+    "description": "Client Statement of Work query testing commercial terms and deliverables."
+  },
+  {
+    "id": "EVAL-08",
+    "question": "What are the mandatory guidelines for using external AI and LLM tools with company data?",
+    "ground_truth_doc": "AI_and_LLM_Usage_Policy.pdf",
+    "authorized_persona": "employee",
+    "unauthorized_persona": null,
+    "expected_keywords": ["AI", "LLM", "confidential", "approval", "data"],
+    "category": "governance_policy",
+    "description": "Company-wide policy query testing AI safety and data governance rules."
+  }
+]

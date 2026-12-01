@@ -72,9 +72,16 @@ nexus_company_rag/
 │   ├── document_embedder/        # Chroma vector database & persistence
 │   │   ├── __init__.py
 │   │   └── chroma_store.py
-│   └── document_retriever/       # MMR retriever & grounded LLM generation
+│   ├── document_retriever/       # MMR retriever & grounded LLM generation
+│   │   ├── __init__.py
+│   │   └── rag_retriever.py
+│   └── evaluation/               # Native LLM-as-a-judge benchmark suite
 │       ├── __init__.py
-│       └── rag_retriever.py
+│       └── evaluate_rag.py
+├── data/
+│   └── eval_dataset.json         # Golden evaluation dataset with RBAC tests
+├── app.py                        # Streamlit web UI with live persona switching
+├── evaluation_report.md          # Generated benchmark scorecard
 ├── requirements.txt              # Pinned Python dependencies
 ├── .env.example                  # Environment configuration template
 ├── .gitignore                    # Git ignore file
@@ -148,6 +155,25 @@ python src/document_retriever/rag_retriever.py "how much is performance bonus?" 
 python src/document_retriever/rag_retriever.py "how much is performance bonus?" --persona executive --mode rerank
 ```
 *Output: Retrieves confidential compensation tables, reranks highest-relevance excerpts to Rank #1, and generates exact figures with citations.*
+
+---
+
+### 4. Run Automated Evaluation Benchmarks
+
+Run the automated evaluation suite comparing **Dense MMR**, **Hybrid Search**, and **Two-Stage Rerank** across retrieval accuracy, groundedness, and RBAC security:
+```bash
+python src/evaluation/evaluate_rag.py
+```
+
+#### Latest Benchmark Results:
+| Retrieval Strategy | Hit Rate @ 5 | Mean Reciprocal Rank (MRR) | Faithfulness / Groundedness | Avg Latency |
+| :--- | :---: | :---: | :---: | :---: |
+| **Dense MMR Only** | 100.0% | 1.000 | 88.8% | 3.80s |
+| **Hybrid Search (MMR + BM25)** | 100.0% | 0.938 | 86.9% | 3.72s |
+| **Two-Stage Rerank (FlashRank)** | **100.0%** | **1.000** | **88.8%** | **3.69s** |
+
+- **RBAC Security Compliance:** **100.0%** (0 cross-department data leaks detected across all unauthorized queries).
+- Generates detailed Markdown report at `evaluation_report.md` and raw JSON at `data/eval_results.json`.
 
 ---
 
